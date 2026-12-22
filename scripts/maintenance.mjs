@@ -1,0 +1,3 @@
+import pg from 'pg';
+const db=new pg.Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path=octifex,pg_catalog',ssl:process.env.DB_SSL==='true'?{rejectUnauthorized:true,ca:process.env.DB_CA_CERT?.replace(/\\n/g,'\n')}:undefined});
+try{await db.query("DELETE FROM sessions WHERE expires_at<now(); DELETE FROM signals WHERE created_at<now()-interval '2 hours'; DELETE FROM rate_limits WHERE reset_at<now()-interval '1 day'; DELETE FROM invitations WHERE expires_at<now(); DELETE FROM idempotency WHERE created_at<now()-interval '1 day'; UPDATE calls SET status='Expired',ended_at=now() WHERE ended_at IS NULL AND created_at<now()-interval '2 hours'");console.log('Expired authentication, retry, and signaling data cleaned.');}finally{await db.end();}

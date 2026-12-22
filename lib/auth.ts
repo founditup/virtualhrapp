@@ -1,0 +1,11 @@
+import {cookies} from 'next/headers';import {createHash,randomBytes,scrypt,timingSafeEqual} from 'node:crypto';import {promisify} from 'node:util';import {query,Client} from './db';
+const derive=promisify(scrypt);
+export type User={id:string;tenant_id:string;name:string;email:string;role:'employee'|'consultant'|'delivery'|'specialist'|'kiosk';employee_id:string|null;client_id:string|null;is_platform_admin?:boolean};
+export function digest(value:string){return createHash('sha256').update(value).digest('hex');}
+export async function passwordHash(password:string){const salt=randomBytes(16).toString('hex');return salt+':'+(await derive(password,salt,64) as Buffer).toString('hex');}
+export async function passwordValid(password:string,hash:string){try{const [salt,key]=hash.split(':');const a=Buffer.from(key,'hex'),b=await derive(password,salt,64) as Buffer;return a.length===b.length&&timingSafeEqual(a,b);}catch{return false;}}
+export async function user(){const token=(await cookies()).get('octifex_session')?.value;if(!token)return null;return (await query<User>('SELECT u.id,u.tenant_id,u.name,u.email,u.role,u.is_platform_admin,u.employee_id,u.client_id,u.job_title,u.bio,u.phone,u.avatar_version,u.avatar_data IS NOT NULL AS has_avatar FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND u.active',[digest(token)]))[0]??null;}
+export async function setSession(id:string,c?:Client){const jar=await cookies(),old=jar.get('octifex_session')?.value;if(old)await query('DELETE FROM sessions WHERE token_hash=$1',[digest(old)],c);const token=randomBytes(32).toString('hex');await query("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '12 hours')",[digest(token),id],c);jar.set('octifex_session',token,{httpOnly:true,secure:process.env.APP_ORIGIN?.startsWith('https://')??false,sameSite:'lax',path:'/',maxAge:43200});}
+export const staff=(u:User)=>['delivery','consultant','specialist'].includes(u.role);
+export const admin=(u:User)=>u.role==='delivery';
+export function canReadRequest(u:User,r:{tenant_id:string;employee_id:string;owner_id:string|null;sealed:boolean}){return u.tenant_id===r.tenant_id&&(r.sealed?(u.id===r.employee_id||u.id===r.owner_id):(staff(u)||u.id===r.employee_id));}

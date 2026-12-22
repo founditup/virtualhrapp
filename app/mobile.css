@@ -1,0 +1,85 @@
+/* Phone and tablet controls use the same workflows as the desktop workspace. */
+.inbox-app .main{display:flex;flex-direction:column;min-height:0}
+.inbox-app .main>.inbox-workspace{flex:1;min-height:0;height:auto}
+.inbox-app .main>.demo-workspace-accounts,.inbox-app .incoming-call{flex-shrink:0}
+.inbox-app .demo-workspace-accounts[open]{max-height:35dvh;overflow:auto}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+button,a,summary{touch-action:manipulation}
+@media(max-width:1024px){
+  .sidebar nav button{min-height:44px}
+  .sidebar-toggle,.mobile-menu-btn{min-width:44px;min-height:44px}
+}
+@media(max-width:760px){
+  html{scroll-padding-bottom:88px}
+  button,.primary,.secondary,.dark-button,.icon-button,.btn-chip,.btn-new-conv,.btn-send,.btn-top,.inbox-workspace .btn-action,.mobile-back-btn{min-height:44px;min-width:44px}
+  .link{min-height:44px;display:inline-flex;align-items:center}
+  input:not([type=checkbox]):not([type=radio]),select,textarea,.login-page .form input,.composer textarea{font-size:16px}
+  input:not([type=checkbox]):not([type=radio]),select{min-height:46px}
+  input[type=checkbox],input[type=radio]{width:22px;height:22px;flex-shrink:0}
+  summary{min-height:44px;align-items:center}
+  .form,.form label,.panel,.panel-heading,.page-title>div,.filter-toolbar,.main>*{min-width:0}
+  .form input,.form select,.form textarea{max-width:100%;min-width:0}
+  .button-row,.page-title,.panel-heading,.filter-toolbar,.photo-actions{flex-wrap:wrap;gap:10px}
+  .button-row>button{white-space:normal}
+  .page-title{align-items:flex-start}
+  .page-title h1{overflow-wrap:anywhere}
+  .home-app .hero .ask-box{display:flex;flex-wrap:wrap;padding:10px;gap:8px}
+  .home-app .hero .ask-box input{min-width:0;flex:1;font-size:16px}
+  .home-app .hero .ask-box button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px}
+  .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .main,.provider-app .main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .topbar,.provider-app .topbar,.home-app>.topbar{height:60px;min-height:60px;gap:8px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .topbar>.brand{flex:1;min-width:0;gap:7px}
+  .topbar .brand-name{font-size:12px;white-space:nowrap}
+  .topbar .btn-top{display:inline-flex;align-items:center;justify-content:center;padding:10px;flex-shrink:0}
+  .topbar .btn-top svg{width:18px;height:18px}
+  .topbar .btn-top span{display:none}
+  .provider-app .topbar>.primary{min-height:44px;padding:10px;font-size:12px}
+  .profile-menu{max-width:calc(100vw - 24px);top:48px}
+  .profile-menu button{width:100%;text-align:left}
+  .bottomnav,.inbox-app .bottomnav{display:flex;position:fixed;inset:auto 0 0;z-index:40;height:calc(64px + env(safe-area-inset-bottom));padding:4px max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left));justify-content:space-around}
+  .bottomnav button{flex:1;min-width:0;min-height:56px;font-size:10px;gap:4px}
+  .inbox-app .main{height:calc(100dvh - 124px - env(safe-area-inset-bottom));padding:0;overflow:hidden}
+  .inbox-app:has(.is-thread-open) .main{height:calc(100dvh - 60px)}
+  .inbox-app:has(.is-thread-open) .bottomnav{display:none}
+  .inbox-app .demo-workspace-accounts{margin:8px 12px;padding:4px 12px}
+  .inbox-app:has(.is-thread-open) .demo-workspace-accounts{display:none}
+  .inbox-workspace .thread-header{padding:8px;gap:8px;flex-wrap:wrap;flex-shrink:0}
+  .thread-peer{flex:1;min-width:0}
+  .thread-peer-name{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .thread-actions{gap:4px;flex-wrap:wrap}
+  .inbox-workspace .btn-action,.mobile-back-btn{width:44px;height:44px;padding:10px;flex-shrink:0}
+  .composer-wrap{padding:10px 12px max(12px,env(safe-area-inset-bottom));flex-shrink:0}
+  .composer{gap:8px;align-items:center}
+  .composer textarea{min-height:44px;padding:10px 0;line-height:24px}
+  .composer .btn-send{width:44px;height:44px;padding:10px;flex-shrink:0}
+  .message-stream{overscroll-behavior-y:contain}
+  .conv-archive-btn{opacity:1;min-width:44px;min-height:44px}
+  .inbox-header .inbox-search{min-height:44px}
+  .inbox-header .inbox-controls{flex-wrap:wrap;gap:8px}
+  .modal-backdrop{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));align-items:center}
+  .modal{width:100%;max-height:calc(100dvh - 32px);padding:20px;overflow-y:auto;overscroll-behavior:contain}
+  .modal .panel-heading{flex-wrap:nowrap}
+  .modal .panel-heading h2{font-size:20px;overflow-wrap:anywhere}
+  .incoming-call{padding:12px}
+  .incoming-call .button-row{width:100%;display:flex}
+  .incoming-call .button-row button{flex:1}
+  .call-page{padding:16px max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .call-header{flex-wrap:wrap}
+  .call-controls{flex-wrap:wrap;gap:12px}
+  .call-controls .call-icon{min-width:48px;min-height:48px}
+  .video-stage{min-height:240px;height:52dvh}
+  .toast.is-visible{bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:none;width:auto}
+  .auth-page .auth-tabs button{min-height:44px}
+  .photo-upload{min-height:44px}
+  .auth-page .demo-accounts summary{min-height:44px}
+  .auth-page .login-form{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .platform-header{padding-top:max(12px,env(safe-area-inset-top))}
+  .platform-header .button-row{width:100%}
+}
+@media(max-width:359px){
+  .topbar .brand-name{font-size:10px}
+  .topbar,.provider-app .topbar{gap:4px;padding-left:8px;padding-right:8px}
+  .panel{padding:16px}
+  .auth-page .login-form{padding-left:18px;padding-right:18px}
+}

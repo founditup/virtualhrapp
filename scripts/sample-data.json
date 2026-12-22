@@ -1,0 +1,402 @@
+{
+  "tenants": [
+    {
+      "id": "northstar",
+      "name": "Northstar Technologies"
+    },
+    {
+      "id": "other",
+      "name": "Isolation test tenant"
+    }
+  ],
+  "users": [
+    {
+      "id": "anita",
+      "tenant_id": "northstar",
+      "name": "Anita Rao",
+      "email": "anita@octifex.example",
+      "role": "specialist",
+      "employee_id": "OCT-003",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": null
+    },
+    {
+      "id": "kiosk",
+      "tenant_id": "northstar",
+      "name": "HR desk",
+      "email": "desk@northstar.example",
+      "role": "kiosk",
+      "employee_id": "DESK-01",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": null
+    },
+    {
+      "id": "outsider",
+      "tenant_id": "other",
+      "name": "Other employee",
+      "email": "other@example.test",
+      "role": "employee",
+      "employee_id": null,
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": null
+    },
+    {
+      "id": "priya",
+      "tenant_id": "northstar",
+      "name": "Priya Nair",
+      "email": "priya@octifex.example",
+      "role": "consultant",
+      "employee_id": "OCT-001",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": "2026-12-08T18:28:43.607Z"
+    },
+    {
+      "id": "aarav",
+      "tenant_id": "northstar",
+      "name": "Aarav Mehta",
+      "email": "aarav@northstar.example",
+      "role": "employee",
+      "employee_id": "NST-0418",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": "2026-12-08T18:36:21.815Z"
+    },
+    {
+      "id": "meera",
+      "tenant_id": "northstar",
+      "name": "Meera Iyer",
+      "email": "meera@octifex.example",
+      "role": "delivery",
+      "employee_id": "OCT-002",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "last_seen_at": "2026-12-08T18:15:16.755Z"
+    }
+  ],
+  "records": [
+    {
+      "id": "dec18445-0d34-4d4e-a650-f371fee32cda",
+      "tenant_id": "northstar",
+      "kind": "clients",
+      "title": "Northstar Technologies",
+      "status": "Active",
+      "details": {
+        "health": 88,
+        "contact": "Aarav Mehta"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "aa72e067-2719-45b3-95da-688f4111dd81",
+      "tenant_id": "northstar",
+      "kind": "clients",
+      "title": "Kestrel Labs",
+      "status": "Active",
+      "details": {
+        "health": 81,
+        "contact": "People operations"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "79f2a548-cb7b-4817-a12d-d8d956a9d174",
+      "tenant_id": "northstar",
+      "kind": "clients",
+      "title": "Arbor Health",
+      "status": "Active",
+      "details": {
+        "health": 76,
+        "contact": "People operations"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "a99594d9-b6b7-4c7c-9bf6-9e0b0bf196ca",
+      "tenant_id": "northstar",
+      "kind": "clients",
+      "title": "Lumen Foods",
+      "status": "At risk",
+      "details": {
+        "health": 62,
+        "contact": "People operations"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "2c7b60ad-85c4-4ada-9113-81f9b1b5ed9d",
+      "tenant_id": "northstar",
+      "kind": "tasks",
+      "title": "Review salary certificate",
+      "status": "To do",
+      "details": {
+        "due": "2026-12-10",
+        "owner": "Priya Nair"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "5d73bca9-f652-498b-83fb-e8e1a782bfbf",
+      "tenant_id": "northstar",
+      "kind": "tasks",
+      "title": "Prepare benefits enrollment review",
+      "status": "In progress",
+      "details": {
+        "due": "2026-12-11",
+        "owner": "Priya Nair"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "ce930a85-4b8e-4929-af82-ed241bc71c6d",
+      "tenant_id": "northstar",
+      "kind": "billing",
+      "title": "December HR retainer",
+      "status": "Draft",
+      "details": {
+        "amount": 45000,
+        "client": "Northstar Technologies",
+        "currency": "INR"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "5a605e49-14d0-4db6-9ac5-d254be391eb1",
+      "tenant_id": "northstar",
+      "kind": "automations",
+      "title": "New hire onboarding checklist",
+      "status": "Paused",
+      "details": {
+        "trigger": "Request created",
+        "category": "Onboarding"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "a97680cd-c880-4c91-808b-c70e2fc5f4a0",
+      "tenant_id": "northstar",
+      "kind": "deliverables",
+      "title": "2027 leave policy review",
+      "status": "In progress",
+      "details": {
+        "due": "2026-12-15",
+        "client": "Northstar Technologies"
+      },
+      "created_at": "2026-12-08T17:59:42.085Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "HR-1042",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "Benefits enrollment clarification",
+      "category": "Benefits",
+      "status": "Needs your reply",
+      "sealed": false,
+      "due_at": "2026-12-09T17:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1047",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "Salary certificate for visa",
+      "category": "Documents",
+      "status": "In progress",
+      "sealed": false,
+      "due_at": "2026-12-08T19:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1038",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "Employment letter request",
+      "category": "Documents",
+      "status": "Resolved",
+      "sealed": false,
+      "due_at": "2026-12-07T17:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1051",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "December payroll inputs",
+      "category": "Payroll",
+      "status": "Waiting on client",
+      "sealed": false,
+      "due_at": "2026-12-08T20:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1049",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "anita",
+      "title": "Confidential grievance",
+      "category": "Private concern",
+      "status": "In progress",
+      "sealed": true,
+      "due_at": "2026-12-08T23:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1053",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "Onboarding pack, 6 new hires",
+      "category": "Onboarding",
+      "status": "Automated",
+      "sealed": false,
+      "due_at": "2026-12-09T17:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "HR-1044",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "owner_id": "priya",
+      "title": "Updated leave policy for 2027",
+      "category": "Policies",
+      "status": "Client approval",
+      "sealed": false,
+      "due_at": "2026-12-11T17:59:42.085Z",
+      "created_at": "2026-12-08T17:59:42.085Z",
+      "updated_at": "2026-12-08T17:59:42.085Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1",
+      "request_id": "HR-1047",
+      "author_id": "aarav",
+      "author_name": "Aarav Mehta",
+      "body": "I need a salary certificate for my Schengen visa appointment on 8 December. Can it show the last three months?",
+      "internal": false,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "2",
+      "request_id": "HR-1047",
+      "author_id": null,
+      "author_name": "Assistant",
+      "body": "I have opened request HR-1047. A signed certificate needs HR approval, so Priya Nair will finish it.",
+      "internal": false,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "3",
+      "request_id": "HR-1047",
+      "author_id": "priya",
+      "author_name": "Priya Nair",
+      "body": "Hi Aarav, the draft is ready. Should the embassy address be on the letter, or keep it \"To whom it may concern\"?",
+      "internal": false,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "flex",
+      "tenant_id": "northstar",
+      "employee_id": null,
+      "title": "Flexible Work Policy",
+      "category": "Policies",
+      "version": "2.1",
+      "body": "Employees may request flexible work arrangements through HR. Manager approval is required. This is sample policy content for the demonstration workspace.",
+      "approved": true,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "employment",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "title": "Employment letter",
+      "category": "Letters",
+      "version": "1.0",
+      "body": "To whom it may concern: Aarav Mehta is employed as a Senior Engineer at Northstar Technologies. This is a sample document, not an issued certificate.",
+      "approved": true,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "health",
+      "tenant_id": "northstar",
+      "employee_id": null,
+      "title": "Healthcare Plan Guide",
+      "category": "Benefits",
+      "version": "2.1",
+      "body": "Contact your HR consultant to confirm eligibility, dependent coverage and enrollment dates. Sample policy.",
+      "approved": true,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    },
+    {
+      "id": "leave",
+      "tenant_id": "northstar",
+      "employee_id": null,
+      "title": "Leave Policy",
+      "category": "Policies",
+      "version": "3.0",
+      "body": "Section 4.2: The sample annual casual leave entitlement is 12 days.\nSection 4.5: Casual leave does not carry forward. Up to 5 unused days are paid out in January. These are demonstration policies and must be replaced with approved company documents.",
+      "approved": true,
+      "created_at": "2026-12-08T17:59:42.085Z"
+    }
+  ],
+  "meetings": [
+    {
+      "id": "demo-benefits-review",
+      "tenant_id": "northstar",
+      "employee_id": "aarav",
+      "consultant_id": "priya",
+      "site_id": "whitefield",
+      "title": "Benefits enrollment review",
+      "starts_at": "2026-12-10T08:30:00.000Z",
+      "private": false,
+      "agenda": "",
+      "status": "Scheduled",
+      "created_at": "2026-12-08T18:14:18.792Z"
+    }
+  ],
+  "sites": [
+    {
+      "id": "whitefield",
+      "tenant_id": "northstar",
+      "name": "Bengaluru HQ, Whitefield",
+      "consultant_id": "priya",
+      "schedule": "on site Tue and Thu",
+      "weekdays": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "electronic",
+      "tenant_id": "northstar",
+      "name": "Electronic City office",
+      "consultant_id": "priya",
+      "schedule": "on site Mon and Wed",
+      "weekdays": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "hosur",
+      "tenant_id": "northstar",
+      "name": "Hosur plant",
+      "consultant_id": "anita",
+      "schedule": "on site Fri",
+      "weekdays": [
+        5
+      ]
+    }
+  ]
+}

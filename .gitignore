@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+*.log
+coverage/
+test-results/
+work/
+backups/
+*.dump
+*.backup
+*.pem
+*.key

@@ -1,0 +1,15 @@
+SET search_path TO octifex, pg_catalog;
+ALTER TABLE users ADD COLUMN is_platform_admin boolean NOT NULL DEFAULT false;
+ALTER TABLE tenants ADD COLUMN approval_status text NOT NULL DEFAULT 'approved' CHECK(approval_status IN ('pending','approved','rejected'));
+ALTER TABLE tenants ADD COLUMN approval_reason text NOT NULL DEFAULT '' CHECK(length(approval_reason)<=2000);
+ALTER TABLE tenants ADD COLUMN approval_version integer NOT NULL DEFAULT 1;
+ALTER TABLE tenants ADD COLUMN reviewed_at timestamptz;
+ALTER TABLE tenants ADD COLUMN reviewed_by uuid REFERENCES users(id);
+CREATE TABLE platform_audit(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor_id uuid NOT NULL REFERENCES users(id),tenant_id uuid NOT NULL REFERENCES tenants(id),target_user_id uuid REFERENCES users(id),action text NOT NULL,detail jsonb NOT NULL DEFAULT '{}',created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE user_activity(tenant_id uuid NOT NULL,user_id uuid NOT NULL,activity_date date NOT NULL,module text NOT NULL,event_count integer NOT NULL DEFAULT 1 CHECK(event_count>0),last_active_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(user_id,activity_date,module),FOREIGN KEY(tenant_id,user_id) REFERENCES users(tenant_id,id));
+CREATE INDEX user_activity_tenant_date ON user_activity(tenant_id,activity_date,user_id);
+CREATE INDEX platform_audit_tenant ON platform_audit(tenant_id,id);
+ALTER TABLE platform_audit ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_activity ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON platform_audit,user_activity FROM PUBLIC;
+REVOKE ALL ON SEQUENCE platform_audit_id_seq FROM PUBLIC;

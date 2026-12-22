@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+.git
+*.tsbuildinfo
+.vercel
+work
+test-results
+backups
+*.dump
+*.backup

@@ -1,0 +1,4 @@
+export type Person={id:string;name:string;role:string;is_platform_admin?:boolean;job_title?:string;bio?:string;phone?:string;has_avatar?:boolean;avatar_version?:number;email?:string;employee_id?:string|null;client_id?:string|null;online?:boolean;active?:boolean;activated?:boolean;invitation_expires_at?:string|null};
+export type Entity={id:string;title:string;status:string;version:number;description?:string;archived?:boolean;[key:string]:any};
+export type Bootstrap={user:Person&{tenant_id:string};tenant:{id:string;name:string;timezone:string;sla_hours:number;approval_status?:'pending'|'approved'|'rejected';approval_reason?:string|null};people:Person[];clients:Entity[];sites:Entity[];documents:Entity[];calls:Entity[]};
+export type Mutation=(path:string,method:string,body:unknown,message?:string)=>Promise<any>;

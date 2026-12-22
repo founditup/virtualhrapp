@@ -1,0 +1,82 @@
+Validation — 9 December 2026
+
+Six supporting agent tasks completed: identity backend, onboarding UI, in-app calls, integration tests, security review, delivery documentation.
+Production build and TypeScript: passed.
+Integration suite: 22 passed, 0 failed, in a disposable local PostgreSQL database.
+Coverage includes tenant signup isolation/duplicate rollback, invitation lifecycle/revocation, roles, deactivation/session revocation, client relations, private chat, profile images, call busy states, participant-only signaling, accept/decline/join/expiry and TURN credential derivation.
+Browser: sign-in via local demo selector, signup form, client contact actions, contact-to-chat navigation, incoming voice-call banner, accept/open room/end, and IAM settings verified.
+WebRTC transport: two independent local peers exchanged audio and video RTP packets in both directions over ICE + DTLS/SRTP, using the application's authenticated offer/answer endpoints. This uses synthetic packets: it does not validate physical microphone/camera capture, video decoding, speaker playback, or a TURN relay.
+Local demo data and clean deployment database are separate. Exports omit authentication sessions, invitation tokens, signaling payloads, rate-limit state and idempotency caches.
+Supabase upload/deployment: not performed.
+
+Before public rollout: configure HTTPS/TURN and test actual devices across networks. Application IAM is implemented; OIDC/SAML federation, MFA, automated email delivery and email ownership verification are not configured. Browser calls do not dial telephone numbers. See README.md and LOCAL-TESTING.md.
+
+Company approval update:
+- Pending signup business access denied until platform approval; rejection revokes sessions.
+- Explicit platform privilege, protected operator accounts, version-checked review decisions.
+- Secure email/name/password changes with session/invitation revocation and call termination.
+- Distinct-user UTC daily/7-day/30-day metrics, user/module activity, polling/read receipts excluded.
+- Platform/IAM operations serialize with operator CLI and revalidate sessions after waits.
+- Browser verified platform dashboard, company status filter and active-user totals.
+- Clean schema and sample exports refreshed with approval, audit and activity tables.
+
+Illustration update: production build passed; sign-in, sign-up and platform header checked in browser. Authentication workflows unchanged.
+
+Sidebar update: collapsible desktop icon rail with accessible labels and saved preference; production build and 22 integration checks passed. Supabase project identified: bgwkjrbnfumwhndbvgvz (virtual hr). Migration and runtime switch remain pending usable connector/database credentials. User requested sample data included.
+
+Supabase/Vercel update: schema and sample rows copied to virtual hr; production deployment READY. Live health, admin login and workspace loading return200 through session-pooler with verifiedTLS. Local runtime also uses Supabase.
+Live smoke checks passed: dashboard, requests, conversations, meetings, documents, usage, platformcompanies allHTTP200; logout invalidates session (bootstrap401).
+
+Demo credentials update: build and22tests pass; browser verified5accounts onlogin and signedinpanel. Live auth/state returns the5sample roles. Deployed production update.
+
+Performance update: Vercel sin1 confirmed; transaction pooler configured. Build and22tests pass. Live API response checks: dashboard~207ms (previous~3304ms), conversations~158ms, meetings~154ms; allafterchecks200. See ../PERFORMANCE.md.
+
+Screen sharing update: audio calls negotiate a video slot; both roles can share without renegotiation. Stop restores camera or removes the screen track forvoice. Build and22integration tests passed, including screen signal privacy/validation. Synthetic bidirectional screen RTP start/stop transport passed; native browser picker and physical devices not exercised.
+
+Screen latency update: direct reliable WebRTC control channel with monotonic revision handling avoids waitingforserverpoll todisplay shared video. Capture targets 720p at 30 fps, caps at 1080p; sender capped at 2.5 Mbps and 30 fps; optional receiver jitter target of 50 ms. Synthetic local control delivery of 0.86 ms and bidirectional screen RTP start/stop pass; this is not physical display-to-display latency. Browser pickers and real devices were not measured.
+Build, 22 integration checks and 2 optional-browser compatibility/control validation checks passed.
+
+New separate Vercel project virtual-hr-app deployed. https://virtual-hr-app.vercel.app/login andhealth200; live demo login, HRmodules, platformadmin andlogout verified. Existing octifex-software retained.
+
+2026-12-09: Photographic account layout
+- Replaced login/signup/invitation illustration with an actual Annie Spratt workplace photograph (Unsplash, March 2018); attribution and license in README.
+- Desktop photographic side panel and mobile banner; locally hosted 96,966-byte WebP.
+- npm run build passed including TypeScript.
+- Chrome visually checked login and signup at desktop and mobile sizes; photo loaded at 1400px, mobile document width equalled viewport width (354px), with no horizontal overflow.
+- Authentication handlers, company approval flow and demo account access preserved.
+- Deployed production dpl_FY8mWpb1wRXCZvwARKFeBw2Z4Yqe READY, aliased to https://virtual-hr-app.vercel.app. Live Chrome screenshot confirmed new real-photo login and all five demo accounts.
+
+2026-12-09: Mobile usability and loading
+- Added 44px minimum mobile button targets; 16px form controls; safe-area padding; wrapping filters, actions, dialogs and call controls.
+- Fixed inbox flex sizing so demo panel and call banners cannot push composer below the viewport. Bottom navigation remains available in conversation list; open thread has full-height composer and back action.
+- Chrome: employee inbox, thread, home, new-request dialog, documents and profile checked at 320px/390px. No horizontal overflow on checked pages. Thread composer bottom matched viewport height (844px and 740px); no visible thread buttons below 44px.
+- Restored visible Ask submit button on mobile.
+- Workspace moved to persistent route-group layout; navigation from home to documents retained header/control instances instead of reopening the entire workspace.
+- Deferred call, administration, record, profile and communication components with next/dynamic. Removed duplicate unauthenticated auth/state fetch. Debounced inbox search by 250ms.
+- Added responsive 640px/26,448-byte photo variant alongside original 96,966-byte photo. Browser chooses variant according to viewport and pixel density.
+- Added viewport-fit=cover and interactive-widget=resizes-content; keyboard behavior still depends on device/browser support. Native phone device testing not performed.
+- Production build including TypeScript passed; isolated database integration tests 22/22 and RTC unit tests 2/2 passed after final routing changes. An initial concurrent test run started during build and failed startup; sequential rerun passed.
+- Vercel deployment dpl_E8Tp8GixvHVavnW67uKswFqAgrWZ READY. Live Chrome mobile home/inbox verified at 390px, 60px header and no visible buttons below 44px; navigation retained workspace chrome.
+
+2026-12-09: Mobile call response and avatar fix
+- Screenshot's raw JSON parse error came from unconditional response.json(). Live health/auth/call endpoints returned JSON during inspection; Vercel 5xx log search for prior two hours had no matching results. The exact origin of the HTML response remains unconfirmed.
+- Added content-type/redirect validation and safe response errors. GET requests retry transient/protocol failures once; writes are never automatically replayed. Valid JSON authorization errors retain their original status. HTML gateway errors cannot terminate calls as if they were authenticated API denials.
+- Call polling clears its own recovered errors. Failed join clears remote media/sharing state; sharing banner requires joined and received media.
+- Failed profile images now fall back to accessible initials instead of rendering oversized alt text in the avatar.
+- Production build/TypeScript passed. Existing integration tests 22/22, RTC checks 2/2 and API response regressions 3/3 passed; final HTML-denial mapping adjustment passed its three response tests and production build again.
+- Isolated local proxy served two HTML 503 call responses and a broken avatar, then valid call JSON. In-app browser confirmed recovered join screen, no raw parse error, MI fallback and no horizontal overflow at 360px. Chrome debugging was unavailable for this check. No real participant was called and native media capture was not tested.
+- Final production deployment dpl_3C7KQcVNDiUmehHpBNn3yxqoWSA9 READY. Live health endpoint returned 200 application/json; served JS verified to contain final recoverable HTML-response guard.
+
+2026-12-23: GitHub source delivery
+- Prepared complete application source, all pages/API routes, five canonical PostgreSQL migrations, optional fictional fixtures, deployment files and contribution guidance for founditup/virtualhrapp.
+- Added GitHub Actions build/typecheck/integration/regression workflow with isolated PostgreSQL 17, Node.js 22, read-only repository permissions and pinned action commits.
+- Confirmed .env.local, .vercel, .next, node_modules, build caches, backups and test outputs are excluded. Scanned staged source for token/private-key patterns and actual database-password leakage with no findings.
+- Production build, TypeScript and 27 automated checks passed locally. GitHub runner result is recorded by the repository's Actions workflow.
+
+2026-12-23: Product branding, feature modules and repository presentation
+- Added reusable O-and-heart SVG mark, README wordmark, shared app branding and browser favicon based on the existing product mark; no new reference image was attached.
+- Expanded README with platform/workflow tables, documentation index and repository layout; added six architecture/deployment/identity/calling/database/operations guides.
+- Extracted focused feature components and shared contracts/helpers. Workspace dynamically imports individual feature screens. Compatibility exports preserve existing imports.
+- Verified syntax-tree equivalence for 22 extracted functions, excluding the intentionally updated Brand component. Production build/TypeScript and all 27 automated checks passed.
+- Browser verified loaded SVG marks on the sign-in screen and rendered the README wordmark; favicon link present.
+- Corrected initial Git author attribution to repository owner FoundItUP. Previous source history was backed up locally before replacing the single initial commit.
